@@ -1,0 +1,70 @@
+{
+  "name": "@agentregistrar/elysia-wag",
+  "version": "0.1.0",
+  "private": false,
+  "description": "ElysiaJS plugin for Workload Authorization Grant (WAG / RFC 7523 jwt-bearer), RFC 9068 access token verification, RFC 9728 protected resource metadata, and optional OAuth 2.0 Authorization Server endpoints.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/agentregistrar/elysia-wag.git"
+  },
+  "homepage": "https://github.com/agentregistrar/elysia-wag#readme",
+  "bugs": {
+    "url": "https://github.com/agentregistrar/elysia-wag/issues"
+  },
+  "keywords": [
+    "elysia",
+    "elysiajs",
+    "bun",
+    "wag",
+    "workload-authorization-grant",
+    "oauth",
+    "mcp",
+    "jwt-bearer",
+    "rfc7523",
+    "rfc9068",
+    "rfc9728",
+    "agent-identity"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "packageManager": "pnpm@12.25.1",
+  "dependencies": {
+    "@agentregistrar/wag": "^0.2.0"
+  },
+  "peerDependencies": {
+    "elysia": ">=1.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "elysia": "^1.4.32",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  },
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "pnpm typecheck && pnpm build"
+  }
+}
