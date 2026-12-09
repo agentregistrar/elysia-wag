@@ -1,6 +1,6 @@
 {
   "name": "@agentregistrar/elysia-wag",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": false,
   "description": "ElysiaJS plugin for Workload Authorization Grant (WAG / RFC 7523 jwt-bearer), RFC 9068 access token verification, RFC 9728 protected resource metadata, and optional OAuth 2.0 Authorization Server endpoints.",
   "license": "Apache-2.0",
